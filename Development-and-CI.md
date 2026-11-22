@@ -75,5 +75,5 @@ never force-push `main`.
 - Issue templates (implementation step, bug), PR template, CODEOWNERS.
 - Dependabot version updates for pip and GitHub Actions (monthly, grouped).
 - Vulnerability alerts, automated security fixes, secret scanning and push protection enabled.
-- Releases: `v0.1.0` Step 1, `v0.2.0` Step 2, `v0.3.0` Step 3, `v0.4.0` Step 4, `v0.5.0` Step 5; future releases follow the same scheme.
+- Releases: `v0.1.0` Step 1, `v0.2.0` Step 2, `v0.3.0` Step 3, `v0.4.0` Step 4, `v0.5.0` Step 5, `v0.6.0` Step 6; future releases follow the same scheme.
 

@@ -13,12 +13,26 @@ documented private run, the change is merged through a protected `main`, and a r
 | 3 | HTTPS refresh, conditional GET, staging/validation, atomic snapshot publication, revisions and last-good recovery | A3 | #4 (closed) | `v0.3.0` Step 3 - Update and recovery |
 | 4 | Causal windows, delay embeddings, Rips H0/H1, anomaly score, warm-up, frozen configuration registry | A4 | #5 (closed) | `v0.4.0` Step 4 - Persistent homology and anomaly score |
 | 5 | Industry 60x12 cloud and Mapper graph with stable layout and inspection | A5 | #6 (closed) | `v0.5.0` Step 5 - Industry explorer |
-| 6 | Labels, event matching, alert policy, comparator selection, bootstrap uncertainty, private ledger | A6 | #7 | next |
-| 7 | Four-screen interactive dashboard, global selection, keyboard/mobile/accessibility | A7 | #8 | planned |
+| 6 | Labels, event matching, alert policy, comparator selection, bootstrap uncertainty, private ledger | A6 | #7 (closed) | `v0.6.0` Step 6 - Chronological evaluation and warning evidence |
+| 7 | Four-screen interactive dashboard, global selection, keyboard/mobile/accessibility | A7 | #8 | next |
 | 8 | Release rehearsal: clean-checkout verification, public demo walkthrough, notices and lockfile | A8 | #9 | planned |
 
 Supporting work: license and data-notice confirmation (#10), CI/security bootstrap (#2 closed),
 dependency updates via Dependabot.
+
+### Step 6 acceptance (A6) evidence
+
+- Labels/episodes: 10% / 20-session target with inclusive boundary, day-20 vs day-21 semantics,
+  pending labels, chained episodes, early/post-onset/duplicate/false/missed classification.
+- Alert policy: TDA/VIX/20-session realized volatility on shared dates, 20-session cooldown,
+  2005-2013 percentile calibration with the documented preference rules and frozen policy hashes.
+- Out-of-sample 2014+ report: metrics with explicit undefined handling, purge/censoring,
+  matched/missed/false examples, snapshot-id provenance on every table.
+- Paired moving-block bootstrap (60-session blocks, 1,000 replicates, shared draws), return-shuffled
+  and unscaled-topology ablations, evidence wording rules, append-only private ledger.
+- Real snapshot: 28 episodes, 9 evaluable held-out episodes, TDA recall 1/9, 1.03 false alerts/year,
+  AP 0.1625, median lead 10 sessions; wording `Experimental market anomaly` (documented limitation).
+- Public tests 443 passed; private acceptance 15 passed (A2-A6).
 
 ### Step 5 acceptance (A5) evidence
 

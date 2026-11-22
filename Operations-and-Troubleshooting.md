@@ -27,6 +27,10 @@ topomarket topology --data-dir /path/to/data --out scores.csv
 # industry explorer payload (cloud + Mapper)
 topomarket industries --data-dir /path/to/data --date 2020-03-16 --out industry.json
 
+# chronological evaluation and warning evidence (optional private ledger)
+topomarket evaluate --data-dir /path/to/data --report-out evaluation.json
+topomarket evaluate --data-dir /path/to/data --ledger /outside/repo/forecast-ledger.jsonl
+
 streamlit run app.py -- --profile private --data-dir /path/to/data
 ```
 
