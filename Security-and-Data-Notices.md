@@ -1,0 +1,50 @@
+# Security and data notices
+
+## Reporting
+
+Do not open public issues with exploitable vulnerability details; contact the repository owner
+directly. Planned hardening work is tracked with the `type: security` label. See
+[SECURITY.md](https://github.com/SergeyGer/TopoMarket/blob/main/SECURITY.md).
+
+## What the repository never contains
+
+- private market data, local snapshots, derived exports or research ledgers;
+- credentials, provider API keys, `.env` files, tokens or certificates;
+- local caches or data directories.
+
+`.gitignore` excludes these paths; CI scans tracked files and secret scanning with push protection
+is enabled.
+
+## Supply chain controls
+
+- Dependabot alerts and automated security fixes.
+- `pip-audit` for installed dependencies, `bandit` for Python source, `detect-secrets` over
+  tracked files, CodeQL static analysis.
+- Branch protection on `main` with required checks and admin enforcement - every change is a
+  reviewed, CI-verified pull request.
+
+## Synthetic vs genuine data
+
+The public demo uses project-generated synthetic data only. Synthetic rows, manifests, identifiers
+and UI labels are marked as synthetic; they must never be presented as market history. Private
+research data is supplied by the owner and is not redistributed by this repository.
+
+## Provider notices
+
+| Source | Provider | Notes |
+| --- | --- | --- |
+| Daily S&P 500 history | OpenIntro / Yahoo Finance | Historical daily index observations |
+| S&P 500 price index | S&P Dow Jones Indices via FRED | Reproduction/distribution may require prior permission |
+| Spot VIX history | Cboe Global Markets | Official daily spot-index archive |
+| 12 US industry portfolios | Kenneth R. French Data Library | Daily value- and equal-weighted returns; retrospective releases |
+| Financial Stress Index | Office of Financial Research | Reporting lag and revisions |
+
+Before publishing genuine data, screenshots or downloadable derivatives, review the provider's
+current terms. The code license does not relicense market data. Full attribution is in
+[NOTICE.md](https://github.com/SergeyGer/TopoMarket/blob/main/NOTICE.md).
+
+## Code license
+
+MIT (see [LICENSE](https://github.com/SergeyGer/TopoMarket/blob/main/LICENSE)); the license and
+data-notice review before the public release is tracked in issue #10.
+

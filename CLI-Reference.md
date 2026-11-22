@@ -1,0 +1,93 @@
+# CLI reference
+
+The `topomarket` console script is installed with the package. Running from a fresh checkout
+without installation also works via `python -m topomarket` with `PYTHONPATH=src`.
+
+## Commands
+
+```
+topomarket --help
+topomarket --version
+topomarket demo [--json]
+topomarket info [--profile {demo,private}]
+topomarket validate [--profile {demo,private}] [--data-dir PATH]
+topomarket status [--profile {demo,private}] [--data-dir PATH] [--json]
+topomarket synthetic [--out PATH] [--seed INT]
+topomarket import (--input-dir PATH | --input-zip PATH | --input PATH) [--output-dir PATH]
+                   [--profile {demo,private}] [--registry PATH] [--reports PATH]
+                   [--require SOURCE_ID]... [--strict] [--json]
+topomarket report --data-dir PATH [--json]
+```
+
+### `demo`
+
+Generates the deterministic synthetic demo tables in memory and prints a summary (profile,
+data source, tables, row counts). Offline, no credentials, no private data. `--json` emits the
+machine-readable summary.
+
+### `synthetic`
+
+Writes the spec-aligned synthetic tables to `--out` (default: temporary workspace) plus
+`manifest.json`:
+
+- `sp500_daily.csv` - date, sp500_close, price_source, sp500_log_return
+- `industries_daily.csv` - date, `ind_<code>_return` (12 industries)
+- `tda_daily.csv` - date, sp500_close, sp500_log_return, vix_close, 12 industry returns
+- `manifest.json` - synthetic flag, seed, generator version, per-file SHA-256 and row counts,
+  `latest_data_date`
+
+The same seed produces byte-identical tables.
+
+### `import`
+
+Imports a private seed directory or ZIP into a local data directory (no network):
+
+- discovers the five suppliers by content/filename, writes the raw hash registry, parser reports
+  and normalized tables;
+- publishes an atomic import manifest with a deterministic snapshot id;
+- `--require` asserts a source is present (repeatable); `--strict` treats optional-source failures
+  as fatal.
+
+```bash
+topomarket import --input-dir /path/to/seed/raw --output-dir /path/to/data
+topomarket import --input-zip /path/to/seed.zip --output-dir /path/to/data --json
+```
+
+### `report` / `status` / `validate`
+
+- `status` shows the resolved profile, data source, manifest validity, snapshot count and latest
+  data date for a profile or `--data-dir`.
+- `validate` validates a profile configuration or a local data directory (manifest hashes and
+  snapshots); exits `2` on invalid data.
+- `report` prints per-source row counts/ranges, normalized table row counts, warnings and the active
+  snapshot id for an imported data directory.
+
+```bash
+topomarket status --profile demo
+topomarket status --data-dir ./data --json
+topomarket validate --data-dir ./data
+topomarket report --data-dir ./data
+```
+
+## Environment variables
+
+| Variable | Used by | Meaning |
+| --- | --- | --- |
+| `TOPOMARKET_DATA_DIR` | profiles | Overrides the private profile data directory |
+| `TOPOMARKET_SEED_DIR` | opt-in tests | Location of the private seed archive for the private acceptance suite only |
+| `PYTHONPATH` | source runs | Add `src` and the repository root when not installing the package |
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Success |
+| `2` | Invalid usage/data (validation failure, missing input, parse error) |
+| `1` | Unexpected error |
+
+## Planned commands (Steps 3-8)
+
+`topomarket refresh --sources fred,cboe,french,ofr`, snapshot switching/inspection, replay export
+and evaluation report commands will be added with their steps; see
+[Roadmap and releases](Roadmap-and-Releases).
+

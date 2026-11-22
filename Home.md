@@ -1,1 +1,66 @@
-Welcome to the TopoMarket wiki!
+# TopoMarket
+
+TopoMarket is a personal open-source research application that shows how the shape of US equity
+returns changes over time and tests whether those changes precede a sharp fall in the S&P 500.
+For each available US market close the application computes a **topological anomaly score**; the
+owner can trace a reading back to the returns that produced it, replay a historical episode one
+session at a time, and compare warnings with simpler indicators.
+
+The forecast target is fixed before evaluation: a fall of at least **10% from the selected close
+within the next 20 index sessions**. A working dashboard and a positive forecasting result are
+separate release decisions; the application can ship with an experimental score.
+
+## Status
+
+| Step | Scope | Acceptance | State |
+| --- | --- | --- | --- |
+| 1 | Runnable scaffold: package, CLI, Streamlit shell, demo/private profiles, synthetic fixtures | A1 | Delivered - release `v0.1.0` |
+| 2 | Local seed import: adapters, hash registry, parser reports, normalized tables | A2 | Delivered - release `v0.2.0` |
+| 3 | Refresh and recovery: HTTPS sources, validation, atomic snapshots, revisions | A3 | Next |
+| 4 | Persistent homology: windows, H0/H1, midrank anomaly score | A4 | Planned |
+| 5 | Industry explorer: 60x12 cloud and Mapper graph | A5 | Planned |
+| 6 | Chronological evaluation: labels, alerts, uncertainty, private ledger | A6 | Planned |
+| 7 | Interactive dashboard: four screens, selection, accessibility | A7 | Planned |
+| 8 | Package and rehearse the public release | A8 | Planned |
+
+Work is tracked in [GitHub Issues](https://github.com/SergeyGer/TopoMarket/issues) and
+milestones (one per step). Every step ends with green checks, a protected-branch merge and a
+release tag.
+
+## Quickstart
+
+```bash
+git clone https://github.com/SergeyGer/TopoMarket.git
+cd TopoMarket
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -e ".[dev]"
+
+pytest -q
+ruff check .
+python -m compileall -q src tests app.py
+
+topomarket demo                       # synthetic, offline, no credentials
+streamlit run app.py -- --profile demo
+```
+
+## Key links
+
+- [Roadmap and releases](Roadmap-and-Releases) - what each step delivers and how releases are cut.
+- [Architecture](Architecture) - package layout, data flow and component responsibilities.
+- [Data contracts](Data-Contracts) - seed files, parsing rules and normalized table schemas.
+- [Methodology](Methodology) - topology, labels, alert policy and evidence rules.
+- [CLI reference](CLI-Reference) and [Profiles and local data](Profiles-and-Local-Data).
+- [Development and CI](Development-and-CI) - branch protection, checks and contribution workflow.
+- [Security and data notices](Security-and-Data-Notices) - what the repository never contains and
+  provider terms.
+- [Operations and troubleshooting](Operations-and-Troubleshooting).
+
+## Data and licensing
+
+The public demo uses project-generated **synthetic** data only (seed 42, manifest-marked). Private
+market data, snapshots and exports are never committed. Code is MIT licensed; provider data terms
+are described in [NOTICE](https://github.com/SergeyGer/TopoMarket/blob/main/NOTICE.md) and
+[Security and data notices](Security-and-Data-Notices).
+
