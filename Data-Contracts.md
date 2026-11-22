@@ -77,6 +77,28 @@ Each import writes, under the local data directory:
 - 2020-03-16: close **2,386.13**, VIX **82.69**, NoDur value-weighted return **-0.0896**.
 - Re-importing the same bytes changes no logical table (identical normalized table hashes).
 
+## Refresh, revisions and recovery
+
+`topomarket refresh` keeps the same table contracts while updating them from fixed HTTPS providers:
+
+- staged payloads are validated through the same adapters as `topomarket import` (50 MiB per
+  payload, ZIP member safety);
+- `sp500_daily`: existing rows survive a shorter FRED export; FRED observations are accepted only
+  strictly after the fixed 2018-12-07 OpenIntro cutover and log returns are recomputed over the
+  merged series;
+- `industries_daily`: replaced from the refreshed French archive;
+- `tda_daily`: rebuilt as the complete inner join over the merged prices, VIX history and industry
+  returns (`9,250` rows for the supplied snapshot; it must not shrink to the FRED export range);
+- changed overlapping observations produce revision records (`date`, `source_id`, `field`,
+  `old_value`, `new_value`, `snapshot_id`);
+- publication is atomic: a complete snapshot directory plus `state/active_snapshot.json` pointer;
+  failures leave the last good snapshot readable; request validators are committed only after a
+  successful publish;
+- a single writer lock serializes concurrent refreshes.
+
+See [Refresh and recovery runbook](https://github.com/SergeyGer/TopoMarket/blob/main/docs/REFRESH.md)
+for commands and recovery steps.
+
 ## Determinism and tolerance
 
 - Normalized CSVs use UTF-8, comma delimiters, decimal point and ISO dates; ordering is stable.

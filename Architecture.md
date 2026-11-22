@@ -14,6 +14,8 @@ src/topomarket/
   profiles.py              demo/private profile resolution and validation
   data/
     adapters/              seed-file adapters, raw hash registry, import pipeline
+    fetch.py               fixed-source conditional HTTP fetch (Step 3)
+    refresh.py             staging, validation, merge, atomic snapshots, recovery (Step 3)
     normalized.py          normalized table construction (sp500_daily, industries_daily, tda_daily)
     schemas.py             canonical schema contracts (columns, types, units)
     manifest.py            snapshot/manifest write, read and atomic replacement helpers
@@ -42,7 +44,7 @@ tests/                     unit, integration and opt-in private acceptance tests
 ## Data flow
 
 ```
-seed files / refresh (planned)          demo generator (seed 42)
+seed files / refresh (Step 3)           demo generator (seed 42)
         |                                      |
         v                                      v
   adapters + raw hash registry          synthetic tables
@@ -51,6 +53,8 @@ seed files / refresh (planned)          demo generator (seed 42)
                         |
                         v
              snapshot + manifest (hashes, provenance, active pointer)
+                        |
+                   state/refresh_status.json, validators.json, snapshots/
                         |
                         v
         analysis (topology, features, scores)  [Steps 4-6]

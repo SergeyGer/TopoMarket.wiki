@@ -10,8 +10,8 @@ documented private run, the change is merged through a protected `main`, and a r
 | --- | --- | --- | --- | --- |
 | 1 | Package/CLI/Streamlit shell, demo + private profiles, deterministic synthetic fixtures, snapshot manifests, CI/security/branch protection | A1 | closed | `v0.1.0` Step 1 - Runnable scaffold |
 | 2 | Seed adapters (OpenIntro, FRED, Cboe, French, OFR), raw hash registry, parser reports, normalized tables, spec-aligned demo schema | A2 | #3 (closed) | `v0.2.0` Step 2 - Seed import |
-| 3 | HTTPS refresh, conditional GET, staging/validation, atomic snapshot publication, revisions and recovery | A3 | #4 | next |
-| 4 | Causal windows, delay embeddings, Rips H0/H1, anomaly score, warm-up, frozen configuration registry | A4 | #5 | planned |
+| 3 | HTTPS refresh, conditional GET, staging/validation, atomic snapshot publication, revisions and last-good recovery | A3 | #4 (closed) | `v0.3.0` Step 3 - Update and recovery |
+| 4 | Causal windows, delay embeddings, Rips H0/H1, anomaly score, warm-up, frozen configuration registry | A4 | #5 | next |
 | 5 | Industry 60x12 cloud and Mapper graph with stable layout and inspection | A5 | #6 | planned |
 | 6 | Labels, event matching, alert policy, comparator selection, bootstrap uncertainty, private ledger | A6 | #7 | planned |
 | 7 | Four-screen interactive dashboard, global selection, keyboard/mobile/accessibility | A7 | #8 | planned |
@@ -19,6 +19,19 @@ documented private run, the change is merged through a protected `main`, and a r
 
 Supporting work: license and data-notice confirmation (#10), CI/security bootstrap (#2 closed),
 dependency updates via Dependabot.
+
+### Step 3 acceptance (A3) evidence
+
+- Refresh runs over the four fixed HTTPS providers (FRED, Cboe, Kenneth French, OFR); conditional
+  GET returns 304 and preserves the active snapshot.
+- Atomic snapshot publication with single-writer lock; a failed required source keeps the last good
+  snapshot readable and records the failure per source.
+- Shorter FRED exports keep older price history; `tda_daily` stays at 9,250 rows; revisions are
+  recorded for changed overlapping observations.
+- Offline public tests cover 304/retries/revisions/broken archives/concurrency/recovery; opt-in
+  private acceptance adds three A3 checks (8/8 total).
+- Live refresh evidence: all four providers HTTP 200; second refresh all 304 without publication;
+  `validate` passes on the active snapshot.
 
 ## Release process
 

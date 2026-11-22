@@ -31,9 +31,13 @@ and in the UI badges ("Synthetic demo" / "Private research", data source label).
   raw_hashes.json         raw byte registry (filename, source, SHA-256, metadata)
   parser_reports.json     combined parser reports
   import_manifest.json    normalized counts, hashes, snapshot id, schema version
-  manifest.json           published snapshot manifest (atomic active pointer semantics)
-  snapshots/              snapshot manifests/history (planned refresh flow in Step 3)
+  state/                  active snapshot pointer, refresh validators/status, writer lock
+  staging/                transient refresh attempts (cleaned up)
+  snapshots/<id>/         immutable published snapshots (normalized tables, reports, manifests)
 ```
+
+`topomarket refresh` (Step 3) publishes complete snapshot directories and atomically switches the
+active pointer; the previous snapshot remains readable on failure.
 
 The current import writes a deterministic snapshot id and an immutable manifest. Step 3 adds
 atomic publication across refreshes, revision tracking, last-good-snapshot retention and failure

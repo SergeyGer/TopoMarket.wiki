@@ -17,6 +17,8 @@ topomarket import (--input-dir PATH | --input-zip PATH | --input PATH) [--output
                    [--profile {demo,private}] [--registry PATH] [--reports PATH]
                    [--require SOURCE_ID]... [--strict] [--json]
 topomarket report --data-dir PATH [--json]
+topomarket refresh --data-dir PATH [--sources fred,cboe,french,ofr] [--json]
+topomarket sources --data-dir PATH [--json]
 ```
 
 ### `demo`
@@ -69,6 +71,29 @@ topomarket validate --data-dir ./data
 topomarket report --data-dir ./data
 ```
 
+### `refresh`
+
+Fetches the fixed provider sources (conditional GET), stages and validates received bytes, merges
+them into the active snapshot and publishes a new immutable snapshot atomically. A failed required
+source aborts publication and keeps the last good snapshot active; an optional OFR failure is
+recorded as `optional_failed`. `--sources` accepts comma-separated source ids. A 304 keeps the
+current snapshot and publishes nothing. Writes stay inside `--data-dir`.
+
+```bash
+topomarket refresh --data-dir /path/to/data
+topomarket refresh --data-dir /path/to/data --sources fred,cboe --json
+```
+
+### `sources`
+
+Shows the active snapshot and per-source freshness recorded by the last refresh (last attempt, last
+success, HTTP status, outcome, error). Useful after a failed or partial refresh.
+
+```bash
+topomarket sources --data-dir /path/to/data
+topomarket sources --data-dir /path/to/data --json
+```
+
 ## Environment variables
 
 | Variable | Used by | Meaning |
@@ -87,7 +112,7 @@ topomarket report --data-dir ./data
 
 ## Planned commands (Steps 3-8)
 
-`topomarket refresh --sources fred,cboe,french,ofr`, snapshot switching/inspection, replay export
-and evaluation report commands will be added with their steps; see
-[Roadmap and releases](Roadmap-and-Releases).
+Snapshot switching/inspection, replay export and evaluation report commands will be added with
+their steps; see [Roadmap and releases](Roadmap-and-Releases). Refresh and recovery operational
+details are in the [runbook](https://github.com/SergeyGer/TopoMarket/blob/main/docs/REFRESH.md).
 

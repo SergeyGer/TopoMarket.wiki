@@ -16,8 +16,8 @@ separate release decisions; the application can ship with an experimental score.
 | --- | --- | --- | --- |
 | 1 | Runnable scaffold: package, CLI, Streamlit shell, demo/private profiles, synthetic fixtures | A1 | Delivered - release `v0.1.0` |
 | 2 | Local seed import: adapters, hash registry, parser reports, normalized tables | A2 | Delivered - release `v0.2.0` |
-| 3 | Refresh and recovery: HTTPS sources, validation, atomic snapshots, revisions | A3 | Next |
-| 4 | Persistent homology: windows, H0/H1, midrank anomaly score | A4 | Planned |
+| 3 | Refresh and recovery: HTTPS sources, validation, atomic snapshots, revisions | A3 | Delivered - release `v0.3.0` |
+| 4 | Persistent homology: windows, H0/H1, midrank anomaly score | A4 | Next |
 | 5 | Industry explorer: 60x12 cloud and Mapper graph | A5 | Planned |
 | 6 | Chronological evaluation: labels, alerts, uncertainty, private ledger | A6 | Planned |
 | 7 | Interactive dashboard: four screens, selection, accessibility | A7 | Planned |
@@ -43,6 +43,11 @@ python -m compileall -q src tests app.py
 
 topomarket demo                       # synthetic, offline, no credentials
 streamlit run app.py -- --profile demo
+
+# refresh fixed provider sources and publish an atomic snapshot (private profile)
+topomarket import --input-dir /path/to/seed/raw --output-dir /path/to/data
+topomarket refresh --data-dir /path/to/data
+topomarket sources --data-dir /path/to/data
 ```
 
 ## Key links
@@ -56,6 +61,7 @@ streamlit run app.py -- --profile demo
 - [Security and data notices](Security-and-Data-Notices) - what the repository never contains and
   provider terms.
 - [Operations and troubleshooting](Operations-and-Troubleshooting).
+- [Refresh and recovery runbook](https://github.com/SergeyGer/TopoMarket/blob/main/docs/REFRESH.md).
 
 ## Data and licensing
 

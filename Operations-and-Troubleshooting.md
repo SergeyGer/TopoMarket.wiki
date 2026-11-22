@@ -15,6 +15,12 @@ streamlit run app.py -- --profile demo
 topomarket import --input-dir /path/to/seed/raw --output-dir /path/to/data
 topomarket report --data-dir /path/to/data
 topomarket status --data-dir /path/to/data
+
+# refresh fixed provider sources and inspect freshness
+topomarket refresh --data-dir /path/to/data
+topomarket sources --data-dir /path/to/data
+topomarket validate --data-dir /path/to/data
+
 streamlit run app.py -- --profile private --data-dir /path/to/data
 ```
 
@@ -46,7 +52,7 @@ streamlit run app.py -- --profile demo
 | Private data would be committed | Stop: `private_data/`, `.adp-inputs/` and local data directories must stay untracked; run `git status` and keep them out. |
 | CI failed at `ruff format --check` | Run `ruff format .` and commit the formatted files. |
 | Push to `main` rejected | `main` is protected: create a branch and a pull request (required checks must pass; squash merge). |
-| Data refresh fails (after Step 3) | Keep the previous active snapshot readable; inspect the per-source report and retry only the failed source. |
+| Data refresh fails | The previous snapshot stays active; inspect `state/refresh_status.json` or `topomarket sources`, fix the provider/network and rerun `topomarket refresh`. |
 
 ## Diagnostic commands
 
@@ -62,9 +68,14 @@ TOPOMARKET_SEED_DIR=/path pytest -q tests/private_acceptance
 Logs and manifests live in the local data directory; CI logs and artifacts are on the
 [Actions](https://github.com/SergeyGer/TopoMarket/actions) page.
 
+## Refresh recovery
+
+The full runbook is [docs/REFRESH.md](https://github.com/SergeyGer/TopoMarket/blob/main/docs/REFRESH.md).
+Short version: a failed refresh exits `2`, leaves `state/active_snapshot.json` untouched and records
+the failed source in `state/refresh_status.json`; rerun when the provider is available. A 304
+refresh changes nothing. Never edit snapshots or manifests by hand.
+
 ## Next steps for operators
 
-- Step 3 adds explicit refresh commands (`topomarket refresh --sources ...`), source status and
-  recovery guidance; this page will be extended with the refresh runbook when that lands.
 - Step 7 adds the full four-screen dashboard and its keyboard/accessibility behaviour.
 
