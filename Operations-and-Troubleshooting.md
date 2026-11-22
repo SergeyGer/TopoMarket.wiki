@@ -24,6 +24,9 @@ topomarket validate --data-dir /path/to/data
 # compute the causal topological anomaly score
 topomarket topology --data-dir /path/to/data --out scores.csv
 
+# industry explorer payload (cloud + Mapper)
+topomarket industries --data-dir /path/to/data --date 2020-03-16 --out industry.json
+
 streamlit run app.py -- --profile private --data-dir /path/to/data
 ```
 

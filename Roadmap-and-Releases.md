@@ -12,13 +12,25 @@ documented private run, the change is merged through a protected `main`, and a r
 | 2 | Seed adapters (OpenIntro, FRED, Cboe, French, OFR), raw hash registry, parser reports, normalized tables, spec-aligned demo schema | A2 | #3 (closed) | `v0.2.0` Step 2 - Seed import |
 | 3 | HTTPS refresh, conditional GET, staging/validation, atomic snapshot publication, revisions and last-good recovery | A3 | #4 (closed) | `v0.3.0` Step 3 - Update and recovery |
 | 4 | Causal windows, delay embeddings, Rips H0/H1, anomaly score, warm-up, frozen configuration registry | A4 | #5 (closed) | `v0.4.0` Step 4 - Persistent homology and anomaly score |
-| 5 | Industry 60x12 cloud and Mapper graph with stable layout and inspection | A5 | #6 | next |
-| 6 | Labels, event matching, alert policy, comparator selection, bootstrap uncertainty, private ledger | A6 | #7 | planned |
+| 5 | Industry 60x12 cloud and Mapper graph with stable layout and inspection | A5 | #6 (closed) | `v0.5.0` Step 5 - Industry explorer |
+| 6 | Labels, event matching, alert policy, comparator selection, bootstrap uncertainty, private ledger | A6 | #7 | next |
 | 7 | Four-screen interactive dashboard, global selection, keyboard/mobile/accessibility | A7 | #8 | planned |
 | 8 | Release rehearsal: clean-checkout verification, public demo walkthrough, notices and lockfile | A8 | #9 | planned |
 
 Supporting work: license and data-notice confirmation (#10), CI/security bootstrap (#2 closed),
 dependency updates via Dependabot.
+
+### Step 5 acceptance (A5) evidence
+
+- Industry cloud: 60 sessions x 12 industries, robust per-industry scaling, complete Rips H0/H1 and
+  deterministic PCA projection with explained variance and axis labels.
+- Mapper: correlation distance `sqrt(2*(1-rho))`, annualized volatility lens, three inclusive
+  overlapping intervals (`width = lens range / 2.2`, `stride = 0.6 * width`), threshold-1.0
+  components with singletons, duplicate merge, shared-member edges, deterministic circular layout,
+  measurements and tooltips; singleton correlations report `"Not applicable"`.
+- Verified on the real snapshot: 60 dates/12 members, every edge has a non-empty intersection,
+  repeated runs identical (dates/memberships/positions), deterministic JSON and `--out` bytes.
+- Public tests 401 passed; private acceptance 13 passed (A2+A3+A4+A5).
 
 ### Step 4 acceptance (A4) evidence
 

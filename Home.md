@@ -18,8 +18,8 @@ separate release decisions; the application can ship with an experimental score.
 | 2 | Local seed import: adapters, hash registry, parser reports, normalized tables | A2 | Delivered - release `v0.2.0` |
 | 3 | Refresh and recovery: HTTPS sources, validation, atomic snapshots, revisions | A3 | Delivered - release `v0.3.0` |
 | 4 | Persistent homology: windows, H0/H1, midrank anomaly score | A4 | Delivered - release `v0.4.0` |
-| 5 | Industry explorer: 60x12 cloud and Mapper graph | A5 | Next |
-| 6 | Chronological evaluation: labels, alerts, uncertainty, private ledger | A6 | Planned |
+| 5 | Industry explorer: 60x12 cloud and Mapper graph | A5 | Delivered - release `v0.5.0` |
+| 6 | Chronological evaluation: labels, alerts, uncertainty, private ledger | A6 | Next |
 | 7 | Interactive dashboard: four screens, selection, accessibility | A7 | Planned |
 | 8 | Package and rehearse the public release | A8 | Planned |
 
@@ -51,6 +51,9 @@ topomarket sources --data-dir /path/to/data
 
 # compute the causal topological anomaly score (frozen default config)
 topomarket topology --data-dir /path/to/data --out scores.csv
+
+# industry explorer payload (cloud + Mapper graph) for a window end date
+topomarket industries --data-dir /path/to/data --date 2020-03-16 --out industry.json
 ```
 
 ## Key links
