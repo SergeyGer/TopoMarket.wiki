@@ -11,14 +11,26 @@ documented private run, the change is merged through a protected `main`, and a r
 | 1 | Package/CLI/Streamlit shell, demo + private profiles, deterministic synthetic fixtures, snapshot manifests, CI/security/branch protection | A1 | closed | `v0.1.0` Step 1 - Runnable scaffold |
 | 2 | Seed adapters (OpenIntro, FRED, Cboe, French, OFR), raw hash registry, parser reports, normalized tables, spec-aligned demo schema | A2 | #3 (closed) | `v0.2.0` Step 2 - Seed import |
 | 3 | HTTPS refresh, conditional GET, staging/validation, atomic snapshot publication, revisions and last-good recovery | A3 | #4 (closed) | `v0.3.0` Step 3 - Update and recovery |
-| 4 | Causal windows, delay embeddings, Rips H0/H1, anomaly score, warm-up, frozen configuration registry | A4 | #5 | next |
-| 5 | Industry 60x12 cloud and Mapper graph with stable layout and inspection | A5 | #6 | planned |
+| 4 | Causal windows, delay embeddings, Rips H0/H1, anomaly score, warm-up, frozen configuration registry | A4 | #5 (closed) | `v0.4.0` Step 4 - Persistent homology and anomaly score |
+| 5 | Industry 60x12 cloud and Mapper graph with stable layout and inspection | A5 | #6 | next |
 | 6 | Labels, event matching, alert policy, comparator selection, bootstrap uncertainty, private ledger | A6 | #7 | planned |
 | 7 | Four-screen interactive dashboard, global selection, keyboard/mobile/accessibility | A7 | #8 | planned |
 | 8 | Release rehearsal: clean-checkout verification, public demo walkthrough, notices and lockfile | A8 | #9 | planned |
 
 Supporting work: license and data-notice confirmation (#10), CI/security bootstrap (#2 closed),
 dependency updates via Dependabot.
+
+### Step 4 acceptance (A4) evidence
+
+- Frozen topology configuration registry with verified hash and explicit exploratory custom configs.
+- Robust median/MAD scaling, causal delay embedding (56 points for 60 returns), complete
+  Vietoris-Rips H0/H1 persistence via `ripser`, `L = largest finite H1 lifetime`.
+- Causal score: `D` deviation against the previous 252 valid `L`, midrank against the previous 252
+  valid `D`, warm-up/gap states based on consecutive finite returns (no interpolation, no calendar
+  inference), deterministic cache identity and collision-safe CSV export.
+- Real private snapshot: 9,250 rows, 59 unavailable, 504 warming up, 8,687 scored (first
+  1992-03-25, latest 2026-09-30 score 54.1667); reproducibility and causality verified.
+- CLI `topomarket topology` with `--config`/`--out`/`--json`; public offline tests 344 passed.
 
 ### Step 3 acceptance (A3) evidence
 

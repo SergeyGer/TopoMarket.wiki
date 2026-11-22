@@ -21,6 +21,9 @@ topomarket refresh --data-dir /path/to/data
 topomarket sources --data-dir /path/to/data
 topomarket validate --data-dir /path/to/data
 
+# compute the causal topological anomaly score
+topomarket topology --data-dir /path/to/data --out scores.csv
+
 streamlit run app.py -- --profile private --data-dir /path/to/data
 ```
 
