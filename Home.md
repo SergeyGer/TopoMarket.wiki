@@ -21,11 +21,11 @@ separate release decisions; the application can ship with an experimental score.
 | 5 | Industry explorer: 60x12 cloud and Mapper graph | A5 | Delivered - release `v0.5.0` |
 | 6 | Chronological evaluation: labels, alerts, uncertainty, private ledger | A6 | Delivered - release `v0.6.0` |
 | 7 | Interactive dashboard: four screens, selection, accessibility | A7 | Delivered - release `v0.7.0` |
-| 8 | Package and rehearse the public release | A8 | Next |
+| 8 | Package and rehearse the public release: release checks, lock, artifacts, walkthrough | A8 | Delivered - release `v0.8.0` |
 
-Work is tracked in [GitHub Issues](https://github.com/SergeyGer/TopoMarket/issues) and
-milestones (one per step). Every step ends with green checks, a protected-branch merge and a
-release tag.
+All eight implementation steps are delivered: Steps 1-8 have green checks, protected-branch merges
+and release tags `v0.1.0` ... `v0.8.0`. Work is tracked in
+[GitHub Issues](https://github.com/SergeyGer/TopoMarket/issues) and milestones (one per step).
 
 ## Quickstart
 
@@ -61,6 +61,9 @@ topomarket evaluate --data-dir /path/to/data --report-out evaluation.json
 # interactive dashboard (optional [ui] extra)
 pip install -e ".[ui]"
 streamlit run app.py -- --profile demo
+
+# public synthetic walkthrough fixture (replay + alert inspection, no key)
+streamlit run app.py -- --profile private --data-dir showcase
 ```
 
 ## Key links
@@ -75,6 +78,7 @@ streamlit run app.py -- --profile demo
   provider terms.
 - [Operations and troubleshooting](Operations-and-Troubleshooting).
 - [Dashboard](Dashboard) - four-screen UI, replay safety, accessibility and performance.
+- [Release and packaging](Release-and-Packaging) - release checks, dependency lock, artifacts and the public walkthrough.
 - [Refresh and recovery runbook](https://github.com/SergeyGer/TopoMarket/blob/main/docs/REFRESH.md).
 
 ## Data and licensing

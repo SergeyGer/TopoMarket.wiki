@@ -109,6 +109,18 @@ Without Streamlit, `python app.py --profile demo` prints the overview plus a pla
 summary. Frozen evaluation reports are discovered from `reports/evaluation*.json` written by
 `topomarket evaluate --report-out`.
 
+### `release-check`
+
+Runs the offline Step 8 release checks: version consistency, repository hygiene, packaged JSON
+resources and profile-template parity, dependency lock, committed synthetic showcase hashes,
+deterministic synthetic fixture regeneration and offline public-mode smoke commands. Exits 2 when a
+check fails. `--json` emits the full report; `--skip-smoke` skips the fixture/smoke executions.
+
+```bash
+topomarket release-check
+topomarket release-check --json --skip-smoke
+```
+
 ## Environment variables
 
 | Variable | Used by | Meaning |

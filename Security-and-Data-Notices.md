@@ -23,6 +23,13 @@ is enabled.
 - Branch protection on `main` with required checks and admin enforcement - every change is a
   reviewed, CI-verified pull request.
 
+## Public hash allowlist
+
+The tracked secret scan allowlists the frozen topology registry JSON and the synthetic
+`showcase/` JSON files. They contain public SHA-256 configuration/content hashes (deterministic
+identities verified by tests and `release-check`), not credentials or private material. The
+allowlist is documented in `.github/workflows/security.yml`.
+
 ## Synthetic vs genuine data
 
 The public demo uses project-generated synthetic data only. Synthetic rows, manifests, identifiers

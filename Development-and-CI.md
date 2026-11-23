@@ -74,6 +74,9 @@ never force-push `main`.
 
 - Issue templates (implementation step, bug), PR template, CODEOWNERS.
 - Dependabot version updates for pip and GitHub Actions (monthly, grouped).
+- `.github/workflows/release.yml`: locked dependency install, compile/lint/format, JUnit test report,
+  offline release checks, sdist/wheel build, `twine check`, wheel-content/private-input guard and
+  retained release artifacts on PRs, `main` and version tags.
 - Vulnerability alerts, automated security fixes, secret scanning and push protection enabled.
-- Releases: `v0.1.0` Step 1, `v0.2.0` Step 2, `v0.3.0` Step 3, `v0.4.0` Step 4, `v0.5.0` Step 5, `v0.6.0` Step 6, `v0.7.0` Step 7; future releases follow the same scheme.
+- Releases: `v0.1.0` Step 1 through `v0.8.0` Step 8 (all implementation steps delivered).
 

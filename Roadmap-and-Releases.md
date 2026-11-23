@@ -15,10 +15,23 @@ documented private run, the change is merged through a protected `main`, and a r
 | 5 | Industry 60x12 cloud and Mapper graph with stable layout and inspection | A5 | #6 (closed) | `v0.5.0` Step 5 - Industry explorer |
 | 6 | Labels, event matching, alert policy, comparator selection, bootstrap uncertainty, private ledger | A6 | #7 (closed) | `v0.6.0` Step 6 - Chronological evaluation and warning evidence |
 | 7 | Four-screen interactive dashboard, global selection, keyboard/mobile/accessibility | A7 | #8 (closed) | `v0.7.0` Step 7 - Interactive research dashboard |
-| 8 | Release rehearsal: clean-checkout verification, public demo walkthrough, notices and lockfile | A8 | #9 | next |
+| 8 | Release rehearsal: release checks, clean installs, showcase walkthrough, notices and dependency lock | A8 | #9 (closed) | `v0.8.0` Step 8 - Package and rehearse the public release |
 
 Supporting work: license and data-notice confirmation (#10), CI/security bootstrap (#2 closed),
 dependency updates via Dependabot.
+
+### Step 8 acceptance (A8) evidence
+
+- Offline `topomarket release-check`: version consistency, repository hygiene, packaged resources,
+  canonical/packaged config parity, pinned dependency lock, committed showcase hashes, deterministic
+  synthetic fixtures and public-mode smoke commands - all PASS.
+- sdist + wheel built and `twine check` PASSED; installed-wheel smoke in a clean venv passes for
+  `--version`, `demo`, `synthetic`, `validate`, `status` and `release-check`; no private inputs in
+  the wheel.
+- Release workflow retains `dist/*`, `test-report.xml` and `release-check-report.json`; the public
+  suite reports 531 passed / 21 skipped and the opt-in private acceptance 20 passed (A2-A8).
+- Synthetic `showcase/` fixture (5,673 sessions) supports replay and alert inspection without a key;
+  walkthrough and release runbooks are documented.
 
 ### Step 7 acceptance (A7) evidence
 
