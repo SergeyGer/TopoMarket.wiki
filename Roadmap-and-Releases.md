@@ -14,11 +14,22 @@ documented private run, the change is merged through a protected `main`, and a r
 | 4 | Causal windows, delay embeddings, Rips H0/H1, anomaly score, warm-up, frozen configuration registry | A4 | #5 (closed) | `v0.4.0` Step 4 - Persistent homology and anomaly score |
 | 5 | Industry 60x12 cloud and Mapper graph with stable layout and inspection | A5 | #6 (closed) | `v0.5.0` Step 5 - Industry explorer |
 | 6 | Labels, event matching, alert policy, comparator selection, bootstrap uncertainty, private ledger | A6 | #7 (closed) | `v0.6.0` Step 6 - Chronological evaluation and warning evidence |
-| 7 | Four-screen interactive dashboard, global selection, keyboard/mobile/accessibility | A7 | #8 | next |
-| 8 | Release rehearsal: clean-checkout verification, public demo walkthrough, notices and lockfile | A8 | #9 | planned |
+| 7 | Four-screen interactive dashboard, global selection, keyboard/mobile/accessibility | A7 | #8 (closed) | `v0.7.0` Step 7 - Interactive research dashboard |
+| 8 | Release rehearsal: clean-checkout verification, public demo walkthrough, notices and lockfile | A8 | #9 | next |
 
 Supporting work: license and data-notice confirmation (#10), CI/security bootstrap (#2 closed),
 dependency updates via Dependabot.
+
+### Step 7 acceptance (A7) evidence
+
+- Four screens over one persistent selection: Overview, Topology, Validation, Data.
+- Replay safety: March 2020 blind -> reveal -> blind keeps score/cutoff identical; reveal adds only
+  the 20-session outcome layer; hide removes it.
+- Keyboard equivalents for session/member/reveal/blind; labelled inputs, table alternatives,
+  shape+text alert marks, reduced-motion support, contrast-checked tokens, 2D default/3D optional.
+- Performance: cached date-change p95 **0.054 ms** over 100 changes (limit 500 ms) and cached demo
+  startup **17.6 ms** (limit 5 s), with environment/build recorded.
+- Public suite 519 passed; private acceptance 19 passed (A2-A7).
 
 ### Step 6 acceptance (A6) evidence
 

@@ -5,6 +5,7 @@
 - [Architecture](Architecture)
 - [Data contracts](Data-Contracts)
 - [Methodology](Methodology)
+- [Dashboard](Dashboard)
 - [CLI reference](CLI-Reference)
 - [Profiles and local data](Profiles-and-Local-Data)
 - [Development and CI](Development-and-CI)

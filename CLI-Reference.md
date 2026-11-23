@@ -94,6 +94,21 @@ topomarket sources --data-dir /path/to/data
 topomarket sources --data-dir /path/to/data --json
 ```
 
+## Interactive dashboard
+
+The Streamlit shell is not a CLI command; it runs from the repository root with the optional `[ui]`
+extra:
+
+```bash
+python -m pip install -e ".[ui]"
+streamlit run app.py -- --profile demo
+streamlit run app.py -- --profile private --data-dir /path/to/data
+```
+
+Without Streamlit, `python app.py --profile demo` prints the overview plus a plain-text four-screen
+summary. Frozen evaluation reports are discovered from `reports/evaluation*.json` written by
+`topomarket evaluate --report-out`.
+
 ## Environment variables
 
 | Variable | Used by | Meaning |

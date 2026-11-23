@@ -31,6 +31,8 @@ topomarket industries --data-dir /path/to/data --date 2020-03-16 --out industry.
 topomarket evaluate --data-dir /path/to/data --report-out evaluation.json
 topomarket evaluate --data-dir /path/to/data --ledger /outside/repo/forecast-ledger.jsonl
 
+# interactive dashboard (optional [ui] extra)
+python -m pip install -e ".[ui]"
 streamlit run app.py -- --profile private --data-dir /path/to/data
 ```
 

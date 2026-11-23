@@ -22,7 +22,7 @@ src/topomarket/
   demo/                    deterministic synthetic demo generator (seed 42)
   topology/                topological feature placeholders (Steps 4-5)
   evaluation/              label/alert/evaluation placeholders (Step 6)
-  ui/                      Streamlit overview and future screens
+  ui/                      dashboard selection/payloads/performance (Step 7); Streamlit shell in app.py
   report.py                data/import reports and validation helpers
 tests/                     unit, integration and opt-in private acceptance tests
 .github/workflows/         ci, security, codeql, main-guard
@@ -63,7 +63,7 @@ seed files / refresh (Step 3)           demo generator (seed 42)
             alerts / evaluation / reports   [Step 6]
                         |
                         v
-                 Streamlit screens        [Step 7]
+                 four-screen Streamlit dashboard        [Step 7 shipped]
 ```
 
 ## Invariants

@@ -21,7 +21,7 @@ separate release decisions; the application can ship with an experimental score.
 | 5 | Industry explorer: 60x12 cloud and Mapper graph | A5 | Delivered - release `v0.5.0` |
 | 6 | Chronological evaluation: labels, alerts, uncertainty, private ledger | A6 | Delivered - release `v0.6.0` |
 | 7 | Interactive research dashboard: four screens, global selection, accessibility | A7 | Next |
-| 8 | Package and rehearse the public release | A8 | Planned |
+| 8 | Package and rehearse the public release | A8 | Next |
 
 Work is tracked in [GitHub Issues](https://github.com/SergeyGer/TopoMarket/issues) and
 milestones (one per step). Every step ends with green checks, a protected-branch merge and a
@@ -57,6 +57,10 @@ topomarket industries --data-dir /path/to/data --date 2020-03-16 --out industry.
 
 # chronological evaluation + evidence wording (+ optional private ledger)
 topomarket evaluate --data-dir /path/to/data --report-out evaluation.json
+
+# interactive dashboard (optional [ui] extra)
+pip install -e ".[ui]"
+streamlit run app.py -- --profile demo
 ```
 
 ## Key links
@@ -70,6 +74,7 @@ topomarket evaluate --data-dir /path/to/data --report-out evaluation.json
 - [Security and data notices](Security-and-Data-Notices) - what the repository never contains and
   provider terms.
 - [Operations and troubleshooting](Operations-and-Troubleshooting).
+- [Dashboard](Dashboard) - four-screen UI, replay safety, accessibility and performance.
 - [Refresh and recovery runbook](https://github.com/SergeyGer/TopoMarket/blob/main/docs/REFRESH.md).
 
 ## Data and licensing
