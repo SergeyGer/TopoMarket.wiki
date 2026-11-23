@@ -20,7 +20,7 @@ separate release decisions; the application can ship with an experimental score.
 | 4 | Persistent homology: windows, H0/H1, midrank anomaly score | A4 | Delivered - release `v0.4.0` |
 | 5 | Industry explorer: 60x12 cloud and Mapper graph | A5 | Delivered - release `v0.5.0` |
 | 6 | Chronological evaluation: labels, alerts, uncertainty, private ledger | A6 | Delivered - release `v0.6.0` |
-| 7 | Interactive research dashboard: four screens, global selection, accessibility | A7 | Next |
+| 7 | Interactive dashboard: four screens, selection, accessibility | A7 | Delivered - release `v0.7.0` |
 | 8 | Package and rehearse the public release | A8 | Next |
 
 Work is tracked in [GitHub Issues](https://github.com/SergeyGer/TopoMarket/issues) and
