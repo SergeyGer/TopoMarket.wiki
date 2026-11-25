@@ -55,3 +55,13 @@ current terms. The code license does not relicense market data. Full attribution
 MIT (see [LICENSE](https://github.com/SergeyGer/TopoMarket/blob/main/LICENSE)); the license and
 data-notice review before the public release is tracked in issue #10.
 
+## v1.0 publication rule
+
+The public app, README examples, screenshots (`docs/assets/screenshots/`), the GitHub social
+preview (`docs/assets/social_preview.png`), the 16:9 opening/end cards and the one-minute demo video
+are all produced from the committed synthetic `showcase/` fixture (snapshot `showcase-synthetic`,
+seed 4242) only. The hosted app is read-only with respect to provider data: no uploads, provider
+credentials, private seed, external data calls or server-side persistence. Genuine market data,
+provider downloads, derived tables and charts remain outside Git, release assets and published
+media; provider terms in `NOTICE.md` still apply. The code is MIT; the dependency license audit
+confirms no strong-copyleft dependency.

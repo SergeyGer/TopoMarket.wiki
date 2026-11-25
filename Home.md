@@ -10,6 +10,12 @@ The forecast target is fixed before evaluation: a fall of at least **10% from th
 within the next 20 index sessions**. A working dashboard and a positive forecasting result are
 separate release decisions; the application can ship with an experimental score.
 
+**Live demo:** <https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/> (Streamlit Community Cloud).
+**One-minute demo video:** [watch the synthetic-data walkthrough](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.mp4)
+([captions](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.srt)).
+The public app, README examples, screenshots, social preview and video use the synthetic
+`showcase/` fixture only; genuine market data is never committed or published.
+
 ## Status
 
 | Step | Scope | Acceptance | State |
@@ -22,10 +28,13 @@ separate release decisions; the application can ship with an experimental score.
 | 6 | Chronological evaluation: labels, alerts, uncertainty, private ledger | A6 | Delivered - release `v0.6.0` |
 | 7 | Interactive dashboard: four screens, selection, accessibility | A7 | Delivered - release `v0.7.0` |
 | 8 | Package and rehearse the public release: release checks, lock, artifacts, walkthrough | A8 | Delivered - release `v0.8.0` |
+| 9 | Upgrade: authoritative replay date, independent calendars, corrected evaluation, Structure/Replay experience | UI01-UI04, RE01, DA01, EV01 | Delivered - release `v0.9.0` |
+| 10 | Upgrade: Community Cloud packaging, frozen presets, captioned demo video, hosted verification | CL01-CL03, VD01-VD02, A01-A07 | Video and presets delivered (`v0.9.2`); hosted signed-out verification pending public access; final `v1.0.0` pending |
 
-All eight implementation steps are delivered: Steps 1-8 have green checks, protected-branch merges
-and release tags `v0.1.0` ... `v0.8.0`. Work is tracked in
-[GitHub Issues](https://github.com/SergeyGer/TopoMarket/issues) and milestones (one per step).
+Steps 1-8 and the v0.9 upgrade are delivered with green checks, protected-branch merges and release
+tags `v0.1.0` ... `v0.9.2`. The v1.0 upgrade plan, defects closed and remaining work are tracked in
+the [Upgrade v1.0 milestone](https://github.com/SergeyGer/TopoMarket/milestone/10) and
+[epic #22](https://github.com/SergeyGer/TopoMarket/issues/22).
 
 ## Quickstart
 
@@ -35,14 +44,14 @@ cd TopoMarket
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install --upgrade pip
-pip install -e ".[dev]"
+pip install -e ".[dev,ui]"
 
 pytest -q
 ruff check .
 python -m compileall -q src tests app.py
 
 topomarket demo                       # synthetic, offline, no credentials
-streamlit run app.py -- --profile demo
+streamlit run app.py                  # public synthetic showcase, no flags
 
 # refresh fixed provider sources and publish an atomic snapshot (private profile)
 topomarket import --input-dir /path/to/seed/raw --output-dir /path/to/data
@@ -58,12 +67,12 @@ topomarket industries --data-dir /path/to/data --date 2020-03-16 --out industry.
 # chronological evaluation + evidence wording (+ optional private ledger)
 topomarket evaluate --data-dir /path/to/data --report-out evaluation.json
 
-# interactive dashboard (optional [ui] extra)
-pip install -e ".[ui]"
-streamlit run app.py -- --profile demo
+# local private research profile (user-supplied data outside the repository)
+streamlit run app.py -- --profile private --data-dir /path/to/data
 
-# public synthetic walkthrough fixture (replay + alert inspection, no key)
-streamlit run app.py -- --profile private --data-dir showcase
+# one-minute demos and production assets
+# see docs/video/ in the repository: storyboard.json, narration.md, SRT, production_notes.md
+python tools/video/build_demo_video.py
 ```
 
 ## Key links
@@ -77,7 +86,12 @@ streamlit run app.py -- --profile private --data-dir showcase
 - [Security and data notices](Security-and-Data-Notices) - what the repository never contains and
   provider terms.
 - [Operations and troubleshooting](Operations-and-Troubleshooting).
-- [Dashboard](Dashboard) - four-screen UI, replay safety, accessibility and performance.
+- [Dashboard](Dashboard) - Structure/Replay/Validation/Data screens, replay safety, accessibility
+  and performance.
+- [Release and packaging](Release-and-Packaging) - dependency definitions, Cloud deployment and
+  demo-video assets.
+- [Live demo](https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/) and
+  [one-minute video](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.mp4).
 - [Release and packaging](Release-and-Packaging) - release checks, dependency lock, artifacts and the public walkthrough.
 - [Refresh and recovery runbook](https://github.com/SergeyGer/TopoMarket/blob/main/docs/REFRESH.md).
 

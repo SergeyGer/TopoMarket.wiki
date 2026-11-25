@@ -115,3 +115,19 @@ identified by step number and semantic version only.
   FRED cells, 2020-03-16 golden values and byte-identical re-import.
 - A3+: defined in the corresponding issue and demonstrated by tests/documented runs.
 
+## v1.0 upgrade (steps 9-10)
+
+- **v0.9.0** - upgrade build steps 1-2: one authoritative selected session and blind replay
+  integrity; independent observation calendars/source status; corrected chronological evaluation
+  (strict credit rule, complete-series average precision, common eligible dates, silent policies);
+  Structure/Replay UI; Community Cloud dependency definition; frozen presets and synthetic
+  showcase by default. Release: <https://github.com/SergeyGer/TopoMarket/releases/tag/v0.9.0>.
+- **v0.9.2** - one-minute captioned demo video (1920x1080, 30 fps, H.264/AAC, 60.0 s) with
+  verified claims and editable production files; Mapper edge picker; session-date widget state fix.
+  Release: <https://github.com/SergeyGer/TopoMarket/releases/tag/v0.9.2>.
+- **v1.0.0** (pending) - hosted signed-out verification, README/Wiki final links and epic closure.
+  Tracked in milestone [Upgrade v1.0](https://github.com/SergeyGer/TopoMarket/milestone/10).
+
+Release process additions since v0.8: the CI matrix also runs a Python 3.12 **cloud dependency
+smoke** job installing the effective Cloud `requirements.txt`, and the dependency **license audit**
+(0 GPL/AGPL) runs offline; video assets are attached to the release and linked from the README.

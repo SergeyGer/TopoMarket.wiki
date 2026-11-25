@@ -20,3 +20,8 @@
 - [Releases](https://github.com/SergeyGer/TopoMarket/releases)
 - [CI runs](https://github.com/SergeyGer/TopoMarket/actions)
 
+### Demo
+
+- [Live demo](https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/)
+- [One-minute video](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.mp4)
+- [Video captions](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.srt)

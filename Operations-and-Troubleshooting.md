@@ -91,3 +91,16 @@ refresh changes nothing. Never edit snapshots or manifests by hand.
 
 - Step 7 adds the full four-screen dashboard and its keyboard/accessibility behaviour.
 
+## Hosted release operations (v1.0)
+
+- The Cloud app (<https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/>) redeploys automatically
+  from `main` after each merge; entrypoint `app.py`, pinned `requirements.txt`, Python 3.12.
+- Public visibility must be enabled in **App settings -> Sharing -> "This app is public and
+  searchable"** followed by **Save changes**; if anonymous access still redirects to the Streamlit
+  login, use the app menu **Reboot app**. Anonymous HTTP checks should return 200 for `/_stcore/health`.
+- Record URL, branch, full SHA, Python version and smoke-test date in `docs/DEPLOYMENT.md`. If a
+  hosted check fails, revert `main` to the last accepted release through a normal pull request
+  (never force-push) and let Cloud redeploy.
+- Re-record the demo video from the hosted app with
+  `python tools/video/build_demo_video.py --app-url <public URL>`; see
+  `docs/video/production_notes.md` for the full production contract.

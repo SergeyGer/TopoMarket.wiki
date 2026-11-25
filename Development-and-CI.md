@@ -80,3 +80,15 @@ never force-push `main`.
 - Vulnerability alerts, automated security fixes, secret scanning and push protection enabled.
 - Releases: `v0.1.0` Step 1 through `v0.8.0` Step 8 (all implementation steps delivered).
 
+## v1.0 additions
+
+- CI runs tests on Python 3.11 and 3.12 with the `[dev,ui]` extras, plus a **cloud dependency smoke**
+  job on Python 3.12 that installs root `requirements.txt`, imports the app, runs the plain public
+  demo and checks the Streamlit health endpoint.
+- Security workflow runs `pip-audit`, bandit on `src`, and a tracked-file detect-secrets scan whose
+  allowlist documents the public SHA-256 hashes in the frozen topology/showcase files and the demo
+  video build report.
+- Dependency licenses are audited offline by `scripts/audit_dependency_licenses.py` and
+  `tests/test_dependency_licenses.py` (79 packages, 0 GPL/AGPL).
+- Release checks also verify the frozen topology registry after a version bump; showcase/presets are
+  verified with `scripts/build_showcase.py --verify` and `scripts/build_presets.py`.

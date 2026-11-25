@@ -108,3 +108,24 @@ excluded counts/dates; compare all methods on the intersection of eligible dates
 - Cached outputs are keyed by snapshot, configuration, algorithm version and window end.
 - A changed future suffix must not change earlier features/scores (causality test).
 
+## v1.0 evaluation corrections
+
+- **Credit rule:** an early alert is credited only when its own 20-session label is positive, the
+  label's first breach belongs to the matched episode, and the episode onset is 1-20 sessions after
+  the alert (each episode credited once). Late/post-onset, duplicate, pending and mature false
+  alerts stay explicit.
+- **Average precision** is computed over the complete eligible scored daily series with tied-score
+  blocks (equivalent to `sklearn.metrics.average_precision_score`), not over alert dates only.
+- **Common eligible dates:** TDA, VIX and realized volatility are compared on the intersection of
+  dates where all methods have a reading, the label is mature and the session is in the test period;
+  the paired bootstrap uses the same dates.
+- **Silent policy:** if no percentile candidate satisfies the false-alert constraint, calibration
+  records the reason and freezes a silent policy that emits no alerts.
+- **Frozen cutoffs preserved:** the 99th-percentile private policies and policy hashes are unchanged
+  in v0.9.0. The calibration-recall defect found by the audit (`calibrate_method` reading a
+  non-existent `episode_start` field, making the recall preference rule dead code) is documented as
+  deferred and tracked in issue #37; fixing it would move the frozen cutoffs and is left to a
+  follow-up recalibration review.
+- Reference results: private seed 9 evaluable held-out episodes, 3,185 common eligible sessions, TDA
+  recall 1/9, 13 false alerts = 1.03/year, average precision 0.0494; public synthetic report TDA
+  recall 0/3, average precision 0.0154; wording `Experimental market anomaly`.

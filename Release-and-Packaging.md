@@ -69,3 +69,21 @@ data/charts require a review of provider terms in `NOTICE.md`.
 `docs/RELEASING.md` contains the full checklist: version bump, lock regeneration, hygiene, fixture
 determinism, public smoke, artifacts, private rehearsal, protected PR merge, tag, release notes from
 `CHANGELOG.md`, issue/milestone closure and Wiki roadmap update.
+
+## v1.0 packaging, Cloud and video assets
+
+- **Effective Streamlit Community Cloud definition:** root `requirements.txt` (pinned runtime/UI
+  subset generated from the `[ui]` extra on Python 3.12). CI's `cloud-smoke` job installs exactly
+  this file, imports the app, runs the plain demo and checks the Streamlit health endpoint.
+- **Development lock:** `requirements.lock` (runtime UI + development tools); the two files agree on
+  every shared package. The offline license registry (`docs/DEPENDENCY_LICENSES.md`) audits every
+  dependency and reports 0 GPL/AGPL.
+- **Version bump:** `python scripts/bump_version.py 0.9.2` updates the package/pyproject versions,
+  rebuilds the frozen topology registry (version-bound config hash) and the synthetic showcase, and
+  refreshes `showcase/presets.json`; `python scripts/build_showcase.py --verify` then validates the
+  committed hashes.
+- **Hosted deployment:** Streamlit Community Cloud, root `app.py`, branch `main`, Python 3.12.
+  Operational contract (smoke checklist, rollback rule, log) is in `docs/DEPLOYMENT.md`.
+- **Demo video assets:** release `v0.9.2` carries the 60 s MP4, English SRT, narration WAV and a
+  production-source archive; editable production files live in `docs/video/` and the pipeline is
+  `tools/video/build_demo_video.py`.
