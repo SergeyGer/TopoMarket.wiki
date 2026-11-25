@@ -125,8 +125,11 @@ identified by step number and semantic version only.
 - **v0.9.2** - one-minute captioned demo video (1920x1080, 30 fps, H.264/AAC, 60.0 s) with
   verified claims and editable production files; Mapper edge picker; session-date widget state fix.
   Release: <https://github.com/SergeyGer/TopoMarket/releases/tag/v0.9.2>.
-- **v1.0.0** (pending) - hosted signed-out verification, README/Wiki final links and epic closure.
-  Tracked in milestone [Upgrade v1.0](https://github.com/SergeyGer/TopoMarket/milestone/10).
+- **v1.0.0** - final public release: hosted signed-out verification passed on
+  <https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/> (boot, presets, inspectors, Mapper edge,
+  explanation, blind Replay/Reveal, Validation, read-only Data, mobile and two isolated sessions),
+  owner-approved demo video, README/Wiki links and the acceptance matrix. Release:
+  <https://github.com/SergeyGer/TopoMarket/releases/tag/v1.0.0>.
 
 Release process additions since v0.8: the CI matrix also runs a Python 3.12 **cloud dependency
 smoke** job installing the effective Cloud `requirements.txt`, and the dependency **license audit**
