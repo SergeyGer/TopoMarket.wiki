@@ -17,7 +17,7 @@ Cloud, root `app.py`, pinned `requirements.txt`, Python 3.12). Without Streamlit
 
 ## Screens
 
-- **Structure** - 12-industry Pearson correlation network (fixed positions, trailing 60 valid
+- **Structure (v1.1 Market Structure Studio)** - interactive Plotly frame: fixed-position 12-industry correlation network with direct box-selection inspector and a clickable compact timeline, three above-fold metrics, guided Quiet -> Stress -> Explain -> Replay tour, two-window comparison with honest regime-contrast wording, Mapper view and inline Takens/H1 explanation. 12-industry Pearson correlation network (fixed positions, trailing 60 valid
   returns, fixed `r >= 0.80` cutoff, `n/66` pair accounting, node inspector), Mapper view placed by
   volatility lens band (node area = membership, edge width = shared portfolios, member/edge
   inspectors, keyboard-operable edge picker), shared S&P 500 / VIX / score timeline with frozen

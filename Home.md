@@ -10,7 +10,7 @@ The forecast target is fixed before evaluation: a fall of at least **10% from th
 within the next 20 index sessions**. A working dashboard and a positive forecasting result are
 separate release decisions; the application can ship with an experimental score.
 
-**Live demo (v1.0.0, hosted signed-out verification passed):**
+**Live demo (v1.1.0, hosted signed-out verification passed):**
 <https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/> (Streamlit Community Cloud).
 **One-minute demo video:** [watch the synthetic-data walkthrough](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.mp4)
 ([captions](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.srt)).
@@ -31,9 +31,10 @@ The public app, README examples, screenshots, social preview and video use the s
 | 8 | Package and rehearse the public release: release checks, lock, artifacts, walkthrough | A8 | Delivered - release `v0.8.0` |
 | 9 | Upgrade: authoritative replay date, independent calendars, corrected evaluation, Structure/Replay experience | UI01-UI04, RE01, DA01, EV01 | Delivered - release `v0.9.0` |
 | 10 | Upgrade: Community Cloud packaging, frozen presets, captioned demo video, hosted verification | CL01-CL03, VD01-VD02, A01-A07 | **Delivered** - release `v1.0.0` with hosted signed-out verification, demo video and presets |
+| 11 | Acceptance-review follow-up: corrected calibration/evidence, causal blind Replay, Market Structure Studio, new film | F01-F03, WP-A..WP-D | **Delivered** - release `v1.1.0` with v1.1 evidence pack, interactive studio, causal Replay and new film |
 
-Steps 1-8 and the v1.0 upgrade are delivered with green checks, protected-branch merges and release
-tags `v0.1.0` ... `v1.0.0`. The final release includes the hosted signed-out verification, the
+Steps 1-8, the v1.0 upgrade and the v1.1 acceptance-review follow-up are delivered with green checks,
+protected-branch merges and release tags `v0.1.0` ... `v1.1.0`. The final release includes the hosted signed-out verification, the
 owner-approved one-minute demo video, frozen presets and the acceptance-evidence matrix in
 `docs/ACCEPTANCE_v1.0.md`; the deferred calibration-recall review is tracked as #37.
 
