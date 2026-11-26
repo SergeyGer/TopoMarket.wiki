@@ -129,3 +129,8 @@ excluded counts/dates; compare all methods on the intersection of eligible dates
 - Reference results: private seed 9 evaluable held-out episodes, 3,185 common eligible sessions, TDA
   recall 1/9, 13 false alerts = 1.03/year, average precision 0.0494; public synthetic report TDA
   recall 0/3, average precision 0.0154; wording `Experimental market anomaly`.
+
+
+## Full mathematics reference
+
+See the versioned, corrected reference in the repository: [`docs/MATHEMATICS.md`](https://github.com/SergeyGer/TopoMarket/blob/main/docs/MATHEMATICS.md). It covers the price signal, percentile score, graph/Mapper definitions, decision and uncertainty rules (including the v1.2 with-replacement block bootstrap) and executable worked examples.

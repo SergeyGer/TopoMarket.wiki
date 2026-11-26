@@ -10,7 +10,7 @@ The forecast target is fixed before evaluation: a fall of at least **10% from th
 within the next 20 index sessions**. A working dashboard and a positive forecasting result are
 separate release decisions; the application can ship with an experimental score.
 
-**Live demo (v1.1.0 deployed; v1.2 audit fixes merged, release pending):**
+**Live demo (v1.1.0; v1.2.0 release candidate merged and deploying):**
 <https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/> (Streamlit Community Cloud).
 **One-minute demo video:** [watch the synthetic-data walkthrough](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.mp4)
 ([captions](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.srt)).

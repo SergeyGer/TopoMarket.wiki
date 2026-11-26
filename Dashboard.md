@@ -66,3 +66,10 @@ Public: selection/accessibility contracts, screen payload builders, replay-safet
 chart builders, injected fake-Streamlit rendering, real Streamlit `AppTest` flows (default boot,
 presets, mapper edge picker, replay reveal, date persistence) and performance thresholds. Opt-in
 private acceptance covers the real 9,250-row snapshot.
+
+
+## Watch and read
+
+- [Watch the 60-second demo](https://github.com/SergeyGer/TopoMarket/blob/main/docs/watch/index.html) (browser player with captions and transcript).
+- [Mathematics reference](https://github.com/SergeyGer/TopoMarket/blob/main/docs/MATHEMATICS.md).
+- [Acceptance evidence v1.1](https://github.com/SergeyGer/TopoMarket/blob/main/docs/ACCEPTANCE_v1.1.md); v1.2 evidence lands with the release.
