@@ -134,3 +134,5 @@ excluded counts/dates; compare all methods on the intersection of eligible dates
 ## Full mathematics reference
 
 See the versioned, corrected reference in the repository: [`docs/MATHEMATICS.md`](https://github.com/SergeyGer/TopoMarket/blob/main/docs/MATHEMATICS.md). It covers the price signal, percentile score, graph/Mapper definitions, decision and uncertainty rules (including the v1.2 with-replacement block bootstrap) and executable worked examples.
+
+Owner-approved film: [YouTube](https://youtu.be/8Xyp-BDM88Q).

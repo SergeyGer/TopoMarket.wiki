@@ -3,7 +3,7 @@
 TopoMarket's versioned mathematical reference is published in the repository:
 [`docs/MATHEMATICS.md`](https://github.com/SergeyGer/TopoMarket/blob/main/docs/MATHEMATICS.md).
 
-It defines, with units and executable worked examples:
+It defines, with units and executable worked examples (current reference revision matches the v1.3.0 report; historical v1.1 identity values are retained where relevant):
 
 - the price signal: 60 finite S&P 500 log returns, robust median/MAD scaling (1.4826 x MAD), delay
   coordinates, N = 56 points, Vietoris-Rips persistence over GF(2), H0/H1 finite lifetimes and the

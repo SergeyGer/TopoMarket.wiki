@@ -73,3 +73,5 @@ private acceptance covers the real 9,250-row snapshot.
 - [Watch the 60-second demo](https://sergeyger.github.io/TopoMarket/watch/index.html) (browser player with captions and transcript).
 - [Mathematics reference](https://github.com/SergeyGer/TopoMarket/blob/main/docs/MATHEMATICS.md).
 - [Acceptance evidence v1.1](https://github.com/SergeyGer/TopoMarket/blob/main/docs/ACCEPTANCE_v1.1.md); v1.2 evidence lands with the release.
+
+Owner-approved film: [YouTube](https://youtu.be/8Xyp-BDM88Q).

@@ -135,6 +135,17 @@ Release process additions since v0.8: the CI matrix also runs a Python 3.12 **cl
 smoke** job installing the effective Cloud `requirements.txt`, and the dependency **license audit**
 (0 GPL/AGPL) runs offline; video assets are attached to the release and linked from the README.
 
+## Current release
+
+- **v1.3.0 (26 November 2026)** - updated release-audit remediation: chronological guided
+  comparison, Mapper node identity, late-alert classification, signed-out Pages player with
+  captions/transcript, corrected hosted film, populated report provenance, Windows CI. Release:
+  <https://github.com/SergeyGer/TopoMarket/releases/tag/v1.3.0>. Acceptance:
+  [docs/ACCEPTANCE_v1.3.md](https://github.com/SergeyGer/TopoMarket/blob/main/docs/ACCEPTANCE_v1.3.md).
+- **v1.3.1 (in progress)** - acceptance patch: manual comparison order, date-control
+  synchronisation, computed Replay/Structure threshold text, interactive Mapper node selection,
+  reconciled public links/acceptance/evidence index and refreshed hosted/timing receipts.
+
 ## Delivery history and status
 
 ## Status
@@ -151,7 +162,7 @@ smoke** job installing the effective Cloud `requirements.txt`, and the dependenc
 | 8 | Package and rehearse the public release: release checks, lock, artifacts, walkthrough | A8 | Delivered - release `v0.8.0` |
 | 9 | Upgrade: authoritative replay date, independent calendars, corrected evaluation, Structure/Replay experience | UI01-UI04, RE01, DA01, EV01 | Delivered - release `v0.9.0` |
 | 10 | Upgrade: Community Cloud packaging, frozen presets, captioned demo video, hosted verification | CL01-CL03, VD01-VD02, A01-A07 | **Delivered** - release `v1.0.0` with hosted signed-out verification, demo video and presets |
-| 12 | Release audit follow-up: R1-R3 evaluation integrity, U1-U5 visual trust, mathematics reference, README/watch page, new hosted film | audit | **In progress** - R1/R2/R3, U1-U3/U5, U4, math and README/watch page merged; U2-U5/E2E/browser evidence, film and v1.2.0 release pending |
+| 12 | Release audit follow-up: R1-R3 evaluation integrity, U1-U5 visual trust, mathematics reference, README/watch page, new hosted film | audit | **Delivered** - R1/R2/R3, U1-U3/U5, U4, math and README/watch page merged; U2-U5/E2E/browser evidence, film and v1.2.0 release delivered; v1.3.0 remediation delivered and v1.3.1 patch in progress |
 | 11 | Acceptance-review follow-up: corrected calibration/evidence, causal blind Replay, Market Structure Studio, new film | F01-F03, WP-A..WP-D | **Delivered** - release `v1.1.0` with v1.1 evidence pack, interactive studio, causal Replay and new film |
 
 Steps 1-8, the v1.0 upgrade and the v1.1 acceptance-review follow-up are delivered with green checks,
