@@ -29,5 +29,5 @@
 ### Demo
 
 - [Live demo](https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/)
-- [One-minute film](https://github.com/SergeyGer/TopoMarket/blob/main/docs/watch/index.html)
+- [One-minute film](https://sergeyger.github.io/TopoMarket/watch/index.html)
 - [Mathematics reference](Mathematics)

@@ -12,8 +12,8 @@ separate release decisions; the application can ship with an experimental score.
 
 **Live demo (v1.2.0):**
 <https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/> (Streamlit Community Cloud).
-**One-minute film:** [player, captions and transcript](https://github.com/SergeyGer/TopoMarket/blob/main/docs/watch/index.html);
-download the [MP4](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.mp4) or
+**One-minute film:** [player, captions and transcript](https://sergeyger.github.io/TopoMarket/watch/index.html);
+download the [MP4](https://sergeyger.github.io/TopoMarket/watch/index.html) or
 [SRT](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.srt) separately.
 The public app, README examples, screenshots, social preview and video use the synthetic
 `showcase/` fixture only; genuine market data is never committed or published.
@@ -27,7 +27,7 @@ comparison, Mapper node identity, late-alert classification, playback page, Wind
 fresh evidence). Delivery history and the full status table live in
 [Roadmap and releases](Roadmap-and-Releases).
 
-- [Watch the one-minute film](https://github.com/SergeyGer/TopoMarket/blob/main/docs/watch/index.html)
+- [Watch the one-minute film](https://sergeyger.github.io/TopoMarket/watch/index.html)
 - [Mathematics reference](Mathematics)
 - [Acceptance evidence](https://github.com/SergeyGer/TopoMarket/blob/main/docs/ACCEPTANCE_v1.2.md)
 
@@ -86,7 +86,7 @@ python tools/video/build_demo_video.py
 - [Release and packaging](Release-and-Packaging) - dependency definitions, Cloud deployment and
   demo-video assets.
 - [Live demo](https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/) and
-  [one-minute video](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.mp4).
+  [one-minute video](https://sergeyger.github.io/TopoMarket/watch/index.html).
 - [Release and packaging](Release-and-Packaging) - release checks, dependency lock, artifacts and the public walkthrough.
 - [Refresh and recovery runbook](https://github.com/SergeyGer/TopoMarket/blob/main/docs/REFRESH.md).
 
