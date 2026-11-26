@@ -10,34 +10,26 @@ The forecast target is fixed before evaluation: a fall of at least **10% from th
 within the next 20 index sessions**. A working dashboard and a positive forecasting result are
 separate release decisions; the application can ship with an experimental score.
 
-**Live demo (v1.1.0; v1.2.0 release candidate merged and deploying):**
+**Live demo (v1.2.0):**
 <https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/> (Streamlit Community Cloud).
-**One-minute demo video:** [watch the synthetic-data walkthrough](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.mp4)
-([captions](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.srt)).
+**One-minute film:** [player, captions and transcript](https://github.com/SergeyGer/TopoMarket/blob/main/docs/watch/index.html);
+download the [MP4](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.mp4) or
+[SRT](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.srt) separately.
 The public app, README examples, screenshots, social preview and video use the synthetic
 `showcase/` fixture only; genuine market data is never committed or published.
 
-## Status
+## Current status
 
-| Step | Scope | Acceptance | State |
-| --- | --- | --- | --- |
-| 1 | Runnable scaffold: package, CLI, Streamlit shell, demo/private profiles, synthetic fixtures | A1 | Delivered - release `v0.1.0` |
-| 2 | Local seed import: adapters, hash registry, parser reports, normalized tables | A2 | Delivered - release `v0.2.0` |
-| 3 | Refresh and recovery: HTTPS sources, validation, atomic snapshots, revisions | A3 | Delivered - release `v0.3.0` |
-| 4 | Persistent homology: windows, H0/H1, midrank anomaly score | A4 | Delivered - release `v0.4.0` |
-| 5 | Industry explorer: 60x12 cloud and Mapper graph | A5 | Delivered - release `v0.5.0` |
-| 6 | Chronological evaluation: labels, alerts, uncertainty, private ledger | A6 | Delivered - release `v0.6.0` |
-| 7 | Interactive dashboard: four screens, selection, accessibility | A7 | Delivered - release `v0.7.0` |
-| 8 | Package and rehearse the public release: release checks, lock, artifacts, walkthrough | A8 | Delivered - release `v0.8.0` |
-| 9 | Upgrade: authoritative replay date, independent calendars, corrected evaluation, Structure/Replay experience | UI01-UI04, RE01, DA01, EV01 | Delivered - release `v0.9.0` |
-| 10 | Upgrade: Community Cloud packaging, frozen presets, captioned demo video, hosted verification | CL01-CL03, VD01-VD02, A01-A07 | **Delivered** - release `v1.0.0` with hosted signed-out verification, demo video and presets |
-| 12 | Release audit follow-up: R1-R3 evaluation integrity, U1-U5 visual trust, mathematics reference, README/watch page, new hosted film | audit | **In progress** - R1/R2/R3, U1-U3/U5, U4, math and README/watch page merged; U2-U5/E2E/browser evidence, film and v1.2.0 release pending |
-| 11 | Acceptance-review follow-up: corrected calibration/evidence, causal blind Replay, Market Structure Studio, new film | F01-F03, WP-A..WP-D | **Delivered** - release `v1.1.0` with v1.1 evidence pack, interactive studio, causal Replay and new film |
+**v1.2.0 is released** (tag `v1.2.0`; final evidence on `main`): the public app serves 1.2.0,
+hosted signed-out checks are 10/10, and the one-minute film/captions are attached to the release.
+A focused **v1.3.0 remediation** is in progress for the updated release audit (chronological guided
+comparison, Mapper node identity, late-alert classification, playback page, Windows portability and
+fresh evidence). Delivery history and the full status table live in
+[Roadmap and releases](Roadmap-and-Releases).
 
-Steps 1-8, the v1.0 upgrade and the v1.1 acceptance-review follow-up are delivered with green checks,
-protected-branch merges and release tags `v0.1.0` ... `v1.1.0`. The final release includes the hosted signed-out verification, the
-owner-approved one-minute demo video, frozen presets and the acceptance-evidence matrix in
-`docs/ACCEPTANCE_v1.0.md`; the deferred calibration-recall review is tracked as #37.
+- [Watch the one-minute film](https://github.com/SergeyGer/TopoMarket/blob/main/docs/watch/index.html)
+- [Mathematics reference](Mathematics)
+- [Acceptance evidence](https://github.com/SergeyGer/TopoMarket/blob/main/docs/ACCEPTANCE_v1.2.md)
 
 ## Quickstart
 

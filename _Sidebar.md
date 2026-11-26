@@ -1,14 +1,20 @@
 ## TopoMarket Wiki
 
+### Start here
+
 - [Home](Home)
+- [Mathematics](Mathematics)
+- [Dashboard guide](Dashboard)
 - [Roadmap and releases](Roadmap-and-Releases)
+
+### Reference
+
+- [Methodology](Methodology)
 - [Architecture](Architecture)
 - [Data contracts](Data-Contracts)
-- [Methodology](Methodology)
-- [Dashboard](Dashboard)
-- [Release and packaging](Release-and-Packaging)
 - [CLI reference](CLI-Reference)
 - [Profiles and local data](Profiles-and-Local-Data)
+- [Release and packaging](Release-and-Packaging)
 - [Development and CI](Development-and-CI)
 - [Security and data notices](Security-and-Data-Notices)
 - [Operations and troubleshooting](Operations-and-Troubleshooting)
@@ -23,5 +29,5 @@
 ### Demo
 
 - [Live demo](https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/)
-- [One-minute video](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.mp4)
-- [Video captions](https://github.com/SergeyGer/TopoMarket/releases/latest/download/TopoMarket_demo_60s.srt)
+- [One-minute film](https://github.com/SergeyGer/TopoMarket/blob/main/docs/watch/index.html)
+- [Mathematics reference](Mathematics)
