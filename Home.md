@@ -10,7 +10,7 @@ The forecast target is fixed before evaluation: a fall of at least **10% from th
 within the next 20 index sessions**. A working dashboard and a positive forecasting result are
 separate release decisions; the application can ship with an experimental score.
 
-**Live demo (v1.3.0):**
+**Live demo (v1.3.1):**
 <https://topomarket-juhbvrgk2k67pnr6qbpfmc.streamlit.app/> (Streamlit Community Cloud).
 **One-minute film:** [player, captions and transcript](https://sergeyger.github.io/TopoMarket/watch/index.html);
 download the [MP4](https://sergeyger.github.io/TopoMarket/watch/index.html) or
@@ -20,11 +20,12 @@ The public app, README examples, screenshots, social preview and video use the s
 
 ## Current status
 
-**v1.3.0 is released** (tag `v1.3.0`; final evidence on `main`): the public app serves 1.3.0,
+**v1.3.1 is released** (tag `v1.3.1`; final evidence on `main`): the public app serves 1.3.1,
 hosted signed-out checks are 10/10, and the one-minute film/captions are attached to the release.
-A **v1.3.1 acceptance patch** is in progress: manual reverse-window wording, one-click date
-synchronisation, computed Replay threshold text, interactive Mapper node selection and reconciled
-release evidence. Delivery history and the full status table live in
+All v1.3.1 acceptance-review fixes are released and verified: manual reverse-window wording,
+one-click date synchronisation, computed Replay threshold text, interactive Mapper node selection and
+reconciled release evidence (hosted 12/12). The next planned work is a separate
+[TDA research cycle](https://github.com/SergeyGer/TopoMarket/issues/108). Delivery history and the full status table live in
 [Roadmap and releases](Roadmap-and-Releases).
 
 - [Watch the one-minute film](https://sergeyger.github.io/TopoMarket/watch/index.html)

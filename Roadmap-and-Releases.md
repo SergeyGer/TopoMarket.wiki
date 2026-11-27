@@ -137,14 +137,21 @@ smoke** job installing the effective Cloud `requirements.txt`, and the dependenc
 
 ## Current release
 
+- **v1.3.1 (released)** - v1.3.0 acceptance-review patch: manual reverse-window wording, one-click
+  date synchronisation, computed Replay threshold text, interactive Mapper node selection, public
+  player/YouTube links, reconciled evidence and hosted 12/12 verification. Release:
+  <https://github.com/SergeyGer/TopoMarket/releases/tag/v1.3.1>. Acceptance:
+  [docs/ACCEPTANCE_v1.3.1.md](https://github.com/SergeyGer/TopoMarket/blob/main/docs/ACCEPTANCE_v1.3.1.md).
 - **v1.3.0 (26 November 2026)** - updated release-audit remediation: chronological guided
   comparison, Mapper node identity, late-alert classification, signed-out Pages player with
   captions/transcript, corrected hosted film, populated report provenance, Windows CI. Release:
   <https://github.com/SergeyGer/TopoMarket/releases/tag/v1.3.0>. Acceptance:
   [docs/ACCEPTANCE_v1.3.md](https://github.com/SergeyGer/TopoMarket/blob/main/docs/ACCEPTANCE_v1.3.md).
-- **v1.3.1 (in progress)** - acceptance patch: manual comparison order, date-control
-  synchronisation, computed Replay/Structure threshold text, interactive Mapper node selection,
-  reconciled public links/acceptance/evidence index and refreshed hosted/timing receipts.
+- **Next (planned, no release date)** - separate research cycle to improve TDA early-warning
+  predictive performance: currently 0/3 synthetic and 0/9 private episodes, AP 0.0154/0.0492; the
+  frozen evidence remains the baseline. Tracked in
+  [issue #108](https://github.com/SergeyGer/TopoMarket/issues/108). No open release milestone: all
+  v1.3.x issues are closed and the only open issue is the research task.
 
 ## Delivery history and status
 
